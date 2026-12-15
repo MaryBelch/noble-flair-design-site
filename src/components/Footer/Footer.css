@@ -76,7 +76,7 @@
   align-items: center;
   justify-content: center;
   background: var(--color-bg-card);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(201, 169, 106, 0.2);
   border-radius: var(--radius-sm);
   color: var(--gold-main);
   transition: all var(--transition-base);
@@ -85,9 +85,9 @@
 .footer__social-links a:hover {
   border-color: var(--gold-main);
   color: var(--gold-main);
-  background: rgba(212, 175, 55, 0.15);
+  background: rgba(201, 169, 106, 0.15);
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 4px 15px rgba(201, 169, 106, 0.15);
 }
 
 .footer__bottom {

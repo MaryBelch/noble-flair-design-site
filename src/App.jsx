@@ -9,13 +9,12 @@ import ProgressBar from './components/UI/ProgressBar';
 import ErrorBoundary, { TranslatedErrorBoundary } from './components/UI/ErrorBoundary';
 import SWUpdateNotification from './components/UI/SWUpdateNotification';
 import AmbientEffects from './components/UI/AmbientEffects';
-import Newsletter from './components/Newsletter/Newsletter';
+// import Newsletter from './components/Newsletter/Newsletter';
 import Instagram from './components/Instagram/Instagram';
-import LeadMagnet from './components/LeadMagnet/LeadMagnet';
+// import LeadMagnet from './components/LeadMagnet/LeadMagnet';
 import Blog from './components/Blog/Blog';
 import { trackPageView } from './lib/analytics';
 import './styles/global.css';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 // Eager-loaded sections
 import Hero from './components/Hero/Hero';
@@ -23,25 +22,13 @@ import About from './components/About/About';
 import Services from './components/Services/Services';
 import Contact from './components/Contact/Contact';
 
-// Page components
-const Home = lazy(() => import('./pages/Home'));
-const AboutPage = lazy(() => import('./pages/About'));
-const ServicesPage = lazy(() => import('./pages/Services'));
-const PortfolioPage = lazy(() => import('./pages/Portfolio'));
-const CoursePage = lazy(() => import('./pages/Course'));
-const TestimonialsPage = lazy(() => import('./pages/Testimonials'));
-const FAQPage = lazy(() => import('./pages/FAQ'));
-const BlogPage = lazy(() => import('./pages/Blog'));
-const VacanciesPage = lazy(() => import('./pages/Vacancies'));
-const ContactPage = lazy(() => import('./pages/Contact'));
-const FounderPage = lazy(() => import('./pages/Founder'));
-
-// Lazy-loaded sections (for home page)
-const LazyCourse = lazy(() => import('./components/Course/Course'));
-const LazyTestimonials = lazy(() => import('./components/Testimonials/Testimonials'));
-const LazyPortfolio = lazy(() => import('./components/Portfolio/Portfolio'));
-const LazyFAQ = lazy(() => import('./components/FAQ/FAQ'));
-const LazyVacancies = lazy(() => import('./components/Vacancies/Vacancies'));
+// Lazy-loaded sections (below the fold)
+const Course = lazy(() => import('./components/Course/Course'));
+const Testimonials = lazy(() => import('./components/Testimonials/Testimonials'));
+const Portfolio = lazy(() => import('./components/Portfolio/Portfolio'));
+const FAQ = lazy(() => import('./components/FAQ/FAQ'));
+const Vacancies = lazy(() => import('./components/Vacancies/Vacancies'));
+const Footer = lazy(() => import('./components/Footer/Footer'));
 const AdminPanel = lazy(() => import('./components/Admin/AdminPanel'));
 
 /** JSON-LD structured data */
@@ -73,11 +60,6 @@ const structuredData = [
       name: 'Noble Flair Design',
       sameAs: 'https://marybelch.github.io/noble-flair-design-site/',
     },
-    offers: [
-      { '@type': 'Offer', name: 'Базовий', price: 100, priceCurrency: 'USD', priceValidUntil: '2026-07-31' },
-      { '@type': 'Offer', name: 'Стандарт', price: 150, priceCurrency: 'USD', priceValidUntil: '2026-07-31' },
-      { '@type': 'Offer', name: 'ВИП', price: 300, priceCurrency: 'USD', priceValidUntil: '2026-07-31' },
-    ],
   },
   {
     '@context': 'https://schema.org',
@@ -116,7 +98,13 @@ function AppContent() {
     const title = t('seo.title');
     const description = t('seo.description');
 
+    if (title === 'seo.title') return;
     document.title = title;
+    document.documentElement.lang = locale;
+    const canonical = document.querySelector('link[hreflang=' + locale + ']').href;
+    document.querySelector('link[rel=canonical]').href = canonical;
+    document.querySelector('meta[property="og:url"]').content = canonical;
+    document.querySelector('meta[property="og:locale"]').content = {uk:'uk_UA',ru:'ru_UA',en:'en_US'}[locale];
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -164,35 +152,30 @@ function AppContent() {
         {t('nav.skip_link')}
       </a>
       <div style={{ opacity: ready ? 1 : 0, transition: 'opacity 0.3s ease' }}>
-        <Router>
-          <AmbientEffects />
-          <ProgressBar />
-          <Header />
-          <main id="main-content">
-            <ErrorBoundary>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/founder" element={<FounderPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/portfolio" element={<PortfolioPage />} />
-                <Route path="/course" element={<CoursePage />} />
-                <Route path="/testimonials" element={<TestimonialsPage />} />
-                <Route path="/faq" element={<FAQPage />} />
-                <Route path="/blog" element={<BlogPage />} />
-                <Route path="/vacancies" element={<VacanciesPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/admin" element={<AdminPanel />} />
-                {/* Redirect unknown paths to home */}
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </ErrorBoundary>
-          </main>
-          <Suspense fallback={<div style={{ minHeight: 100 }} />}><TranslatedErrorBoundary><AdminPanel /></TranslatedErrorBoundary></Suspense>
-          <Suspense fallback={<div style={{ minHeight: 100 }} />}><TranslatedErrorBoundary><Footer /></TranslatedErrorBoundary></Suspense>
-          <ScrollToTop />
-          <SWUpdateNotification />
-        </Router>
+        <AmbientEffects />
+        <ProgressBar />
+        <Header />
+        <main id="main-content">
+          <ErrorBoundary>
+            <Hero />
+            <About />
+            <TranslatedErrorBoundary><Services /></TranslatedErrorBoundary>
+            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Portfolio /></TranslatedErrorBoundary></Suspense>
+            <TranslatedErrorBoundary><Instagram /></TranslatedErrorBoundary>
+            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Course /></TranslatedErrorBoundary></Suspense>
+            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Testimonials /></TranslatedErrorBoundary></Suspense>
+            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><FAQ /></TranslatedErrorBoundary></Suspense>
+            <TranslatedErrorBoundary><Blog /></TranslatedErrorBoundary>
+            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Vacancies /></TranslatedErrorBoundary></Suspense>
+            {/* <TranslatedErrorBoundary><LeadMagnet /></TranslatedErrorBoundary> */}
+            <TranslatedErrorBoundary><Contact /></TranslatedErrorBoundary>
+            {/* <TranslatedErrorBoundary><Newsletter /></TranslatedErrorBoundary> */}
+          </ErrorBoundary>
+        </main>
+        <Suspense fallback={<div style={{ minHeight: 100 }} />}><TranslatedErrorBoundary><AdminPanel /></TranslatedErrorBoundary></Suspense>
+        <Suspense fallback={<div style={{ minHeight: 100 }} />}><TranslatedErrorBoundary><Footer /></TranslatedErrorBoundary></Suspense>
+        <ScrollToTop />
+        <SWUpdateNotification />
       </div>
 
       {/* JSON-LD structured data */}

@@ -1,12 +1,12 @@
 import { useRef, useState, useEffect } from 'react';
-import { useTranslation, useNavigate } from '../../context/I18nContext';
+import { useTranslation } from '../../context/I18nContext';
 import useScrollReveal from '../../hooks/useScrollReveal';
 import SectionTitle from '../UI/SectionTitle';
 import { trackEvent } from '../../lib/analytics';
 import portfolio from '../../data/portfolio.json';
 import './Portfolio.css';
 
-const CATEGORIES = ['all', 'presentations', 'banners', 'printing', 'websites'];
+const CATEGORIES = ['all', 'presentations', 'banners', 'printing', 'websites'].filter(cat => cat === 'all' || portfolio.some(item => item.category === cat));
 
 const GRADIENTS = {
   presentations: 'linear-gradient(135deg, #D4AF37 0%, #8B6914 50%, #3d2b0a 100%)',
@@ -42,18 +42,12 @@ function PlaceholderImage({ category, title }) {
 }
 
 export default function Portfolio() {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
+  const { t, locale } = useTranslation();
   const sectionRef = useScrollReveal([]);
   const [activeCategory, setActiveCategory] = useState('all');
   const [filtered, setFiltered] = useState(portfolio);
   const [animating, setAnimating] = useState(false);
   const prevCategory = useRef('all');
-
-  const handleItemClick = (itemId) => {
-    navigate(`/portfolio/${itemId}`);
-    trackEvent('interaction', 'portfolio_item_click', `item-${itemId}`);
-  };
 
   useEffect(() => {
     // Animate out, then swap data, then animate in
@@ -111,16 +105,13 @@ export default function Portfolio() {
               key={item.id}
               className="portfolio__item"
               style={animating ? {} : { animationDelay: `${i * 0.06}s` }}
-              onClick={() => handleItemClick(item.id)}
             >
               <div className="portfolio__item-image">
-                <PlaceholderImage category={item.category} title={item.title} />
-                <div className="portfolio__item-overlay">
-                  <span className="portfolio__item-view">↗</span>
-                </div>
+                <PlaceholderImage category={item.category} title={item.title[locale]} />
+
               </div>
               <div className="portfolio__item-info">
-                <h3 className="portfolio__item-title">{item.title}</h3>
+                <h3 className="portfolio__item-title">{item.title[locale]}</h3>
                 <span className="portfolio__item-category">{t(`portfolio.${item.category}`)}</span>
               </div>
             </div>

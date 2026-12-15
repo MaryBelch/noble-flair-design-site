@@ -24,10 +24,10 @@
   align-items: center;
   gap: 12px;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  border: 1px solid var(--color-gold, #D4AF37);
+  border: 1px solid var(--color-gold, #c9a96a);
   border-radius: 12px;
   padding: 14px 18px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(201, 169, 106, 0.1);
   backdrop-filter: blur(12px);
 }
 
@@ -44,7 +44,7 @@
 }
 
 .sw-update-notification__btn {
-  background: var(--gold-gradient, linear-gradient(135deg, #D4AF37, #F5D67A, #D4AF37));
+  background: var(--gold-gradient, linear-gradient(135deg, #c9a96a, #e0c285, #c9a96a));
   color: #000;
   border: none;
   border-radius: 8px;
@@ -81,7 +81,7 @@
 }
 
 .sw-update-notification__close:focus-visible {
-  outline: 2px solid var(--color-gold, #D4AF37);
+  outline: 2px solid var(--color-gold, #c9a96a);
   outline-offset: 2px;
 }
 

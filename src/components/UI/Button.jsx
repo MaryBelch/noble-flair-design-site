@@ -5,7 +5,7 @@ export default function Button({ children, variant = 'primary', href, onClick, c
 
   if (href) {
     return (
-      <a href={href} className={cls} {...props}>
+      <a href={href} onClick={onClick} className={cls} {...props}>
         {children}
       </a>
     );

@@ -36,7 +36,7 @@ export async function getDbInstance() {
 // Lazy-init analytics — fails silently in unsupported environments (extensions, SSR)
 let analytics = null;
 isSupported().then((supported) => {
-  if (supported) {
+  if (supported && import.meta.env.PROD && location.hostname === 'marybelch.github.io') {
     analytics = getAnalytics(app);
   }
 }).catch(() => {});

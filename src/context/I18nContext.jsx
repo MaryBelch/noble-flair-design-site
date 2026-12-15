@@ -6,11 +6,9 @@ const SUPPORTED_LOCALES = ['uk', 'ru', 'en'];
 const DEFAULT_LOCALE = 'uk';
 
 function getInitialLocale() {
-  try {
-    const saved = localStorage.getItem('noble-flair-lang');
-    if (saved && SUPPORTED_LOCALES.includes(saved)) return saved;
-  } catch {}
-  return DEFAULT_LOCALE;
+  const url = new URL(window.location.href);
+  const lang = url.searchParams.get('lang') || url.pathname.split('/').filter(Boolean).pop();
+  return SUPPORTED_LOCALES.includes(lang) ? lang : DEFAULT_LOCALE;
 }
 
 export function I18nProvider({ children }) {
@@ -39,9 +37,10 @@ export function I18nProvider({ children }) {
   const changeLocale = (newLocale) => {
     if (SUPPORTED_LOCALES.includes(newLocale)) {
       setLocale(newLocale);
-      try {
-        localStorage.setItem('noble-flair-lang', newLocale);
-      } catch {}
+      const url = new URL(window.location.href);
+      url.searchParams.delete('lang');
+      url.pathname = import.meta.env.BASE_URL + (newLocale === 'uk' ? '' : newLocale + '/');
+      window.history.replaceState(null, '', url);
     }
   };
 

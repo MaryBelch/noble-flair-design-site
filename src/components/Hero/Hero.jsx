@@ -1,7 +1,7 @@
+import studioMark from './nfd-mark-1.7.svg';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslation } from '../../context/I18nContext';
 import useScrollReveal from '../../hooks/useScrollReveal';
-import { NavLink } from 'react-router-dom';
 import Button from '../UI/Button';
 import { trackEvent } from '../../lib/analytics';
 import './Hero.css';
@@ -100,33 +100,28 @@ export default function Hero() {
       <div className="hero__overlay" />
 
       <div className="container hero__content" ref={contentRef}>
+        <div className="hero__copy">
         <p className="hero__subtitle hero__animate">
           {displayedText}
           <span className={`hero__cursor ${typingDone ? 'hero__cursor--blink' : ''}`} aria-hidden="true">|</span>
         </p>
 
         <h1 className="hero__title hero__animate">
-          <span className="gold-text">{t('hero.title')}</span>
+          Noble <em>Flair</em> Design
         </h1>
 
         <p className="hero__description hero__animate">{t('hero.description')}</p>
 
         <div className="hero__actions hero__animate">
-          <NavLink
-            to="/services"
-            className="btn btn--outline-animated"
-            onClick={() => trackEvent('interaction', 'click', 'hero_services')}
-          >
+          <Button variant="gold" href="#services" onClick={() => trackEvent('interaction', 'click', 'hero_services')}>
             {t('hero.cta_services')}
-          </NavLink>
-          <NavLink
-            to="/portfolio"
-            className="btn btn--outline-animated"
-            onClick={() => trackEvent('interaction', 'click', 'hero_portfolio')}
-          >
+          </Button>
+          <Button variant="outline" href="#portfolio" onClick={() => trackEvent('interaction', 'click', 'hero_portfolio')}>
             {t('hero.cta_portfolio')}
-          </NavLink>
+          </Button>
         </div>
+        </div>
+        <img className="hero__art" src={studioMark} alt="" fetchPriority="high" />
       </div>
 
       <div className="hero__scroll-indicator" aria-hidden="true">

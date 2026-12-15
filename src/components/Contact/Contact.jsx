@@ -130,7 +130,9 @@ export default function Contact() {
               </a>
             </div>
 
-            <div className="contact__links">
+          </div>
+
+          <div className="contact__links">
               <a
                 href="https://t.me/noble_flair_design_bot"
                 target="_blank"
@@ -181,9 +183,8 @@ export default function Contact() {
                 </div>
               </a>
             </div>
-          </div>
 
-          <div className="contact__form-wrapper">
+          {/* <div className="contact__form-wrapper">
             <div className="contact__form-card">
               <h3 className="contact__form-title">{t('contact.form_submit')}</h3>
               {submitted ? (
@@ -236,42 +237,9 @@ export default function Contact() {
                 </form>
               )}
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
-    {/* JSON-LD structured data for ContactPage */}
-    <script type="application/ld+json">
-      {JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'ContactPage',
-        url: 'https://marybelch.github.io/noble-flair-design-site/contact',
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: 'https://marybelch.github.io/noble-flair-design-site/contact.jpg'
-        },
-        // Contact information for the organization
-        about: {
-          '@type': 'Organization',
-          name: 'Noble Flair Design',
-          url: 'https://marybelch.github.io/noble-flair-design-site/',
-          contactPoint: [{
-            '@type': 'ContactPoint',
-            telephone: '',
-            contactType: 'customer service',
-            email: 'maryna.nfd@gmail.com',
-            areaServed: 'UA',
-            availableLanguage: ['Ukrainian', 'Russian', 'English']
-          },
-          {
-            '@type': 'ContactPoint',
-            contactType: 'customer service',
-            areaServed: 'Telegram',
-            availableLanguage: ['Ukrainian', 'Russian', 'English'],
-            url: 'https://t.me/noble_flair_design_bot'
-          }]
-        }
-      })}
-    </script>
   );
 }

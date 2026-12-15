@@ -135,12 +135,12 @@ export default function Testimonials() {
               <div className="testimonials__author">
                 <img
                   src={avatarUrl(item.name)}
-                  alt={item.name}
+                  alt={locale === 'en' ? item.name_en : item.name}
                   className="testimonials__avatar"
                   loading="lazy"
                 />
                 <div>
-                  <cite className="testimonials__name">{item.name}</cite>
+                  <cite className="testimonials__name">{locale === 'en' ? item.name_en : item.name}</cite>
                   <div className="testimonials__role">{getRole(item)}</div>
                 </div>
               </div>

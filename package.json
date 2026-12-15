@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/localize.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "analyze": "ANALYZE=true vite build",
@@ -15,8 +16,7 @@
   "dependencies": {
     "firebase": "^12.15.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-router-dom": "^7.18.3"
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.0",

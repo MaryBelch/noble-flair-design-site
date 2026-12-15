@@ -1,25 +1,25 @@
 :root {
   /* Основные цвета — тёмная тема + золото */
-  --color-bg: #0a0a0a;
-  --color-bg-secondary: #111111;
-  --color-bg-card: #1a1a1a;
-  --color-bg-hover: #242424;
+  --color-bg: #0a0807;
+  --color-bg-secondary: #120d0a;
+  --color-bg-card: #1a1410;
+  --color-bg-hover: #2a1f18;
 
   /* Золотой градиент — насичені, теплі тони */
-  --gold-gradient: linear-gradient(135deg, #D4AF37, #F5D67A, #D4AF37);
-  --gold-gradient-hover: linear-gradient(135deg, #DFB843, #FFDF8C, #DFB843);
-  --gold-light: #F5D67A;
-  --gold-main: #D4AF37;
-  --gold-dark: #B8892F;
+  --gold-gradient: linear-gradient(135deg, #c9a96a, #f2e2c0, #c9a96a);
+  --gold-gradient-hover: linear-gradient(135deg, #e0c285, #f2e2c0, #e0c285);
+  --gold-light: #e0c285;
+  --gold-main: #c9a96a;
+  --gold-dark: #a98a4e;
 
   /* Текст */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #b0b0b0;
-  --color-text-muted: #707070;
+  --color-text-primary: #f4ede0;
+  --color-text-secondary: rgba(244,237,224,.72);
+  --color-text-muted: #ab9988;
 
   /* Прочее */
-  --color-border: #2a2a2a;
-  --color-divider: #1f1f1f;
+  --color-border: rgba(201,169,106,.22);
+  --color-divider: #2a1f18;
   --color-error: #e74c3c;
   --color-success: #2ecc71;
 
@@ -29,12 +29,12 @@
 
   /* Размеры */
   --header-height: 72px;
-  --container-width: 1200px;
+  --container-width: 1120px;
   --container-padding: 24px;
 
   /* Скругления */
   --radius-sm: 6px;
-  --radius-md: 12px;
+  --radius-md: 20px;
   --radius-lg: 20px;
   --radius-xl: 28px;
 
@@ -42,7 +42,7 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
-  --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
+  --shadow-gold: 0 4px 20px rgba(201, 169, 106, 0.15);
 
   /* Анимации */
   --transition-fast: 0.2s ease;

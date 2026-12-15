@@ -17,7 +17,7 @@
 
 .auth-modal {
   background: #111;
-  border: 1px solid var(--gold, #D4AF37);
+  border: 1px solid var(--gold, #c9a96a);
   border-radius: 16px;
   padding: 2.5rem 2rem;
   width: 100%;
@@ -78,7 +78,7 @@
 }
 
 .auth-modal__input:focus {
-  border-color: var(--gold, #D4AF37);
+  border-color: var(--gold, #c9a96a);
 }
 
 .auth-modal__error {
@@ -110,7 +110,7 @@
 .auth-modal__link {
   background: none;
   border: none;
-  color: var(--gold, #D4AF37);
+  color: var(--gold, #c9a96a);
   cursor: pointer;
   font-size: 0.9rem;
   text-decoration: underline;
@@ -118,5 +118,5 @@
 }
 
 .auth-modal__link:hover {
-  color: #F5D67A;
+  color: #e0c285;
 }

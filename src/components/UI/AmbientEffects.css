@@ -13,8 +13,8 @@
   left: 0;
   background: radial-gradient(
     ellipse 100% 60% at 0% 50%,
-    rgba(212, 175, 55, 0.06) 0%,
-    rgba(212, 175, 55, 0.02) 40%,
+    rgba(201, 169, 106, 0.06) 0%,
+    rgba(201, 169, 106, 0.02) 40%,
     transparent 70%
   );
 }
@@ -23,8 +23,8 @@
   right: 0;
   background: radial-gradient(
     ellipse 100% 60% at 100% 50%,
-    rgba(212, 175, 55, 0.06) 0%,
-    rgba(212, 175, 55, 0.02) 40%,
+    rgba(201, 169, 106, 0.06) 0%,
+    rgba(201, 169, 106, 0.02) 40%,
     transparent 70%
   );
 }

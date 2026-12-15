@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360">
+  <title>Noble Flair Design</title>
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="12%" x2="100%" y2="88%">
+      <stop stop-color="#b79055"/><stop offset=".32" stop-color="#f3dfb4"/>
+      <stop offset=".62" stop-color="#cba76a"/><stop offset=".9" stop-color="#eed5a1"/>
+      <stop offset="1" stop-color="#bf9a61"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M-4 0C-12-21-43-14-50-42C-24-39-13-23-4 0M-6-3Q-19-24-44-37Q-23-22-6-3" fill-rule="evenodd"/>
+      <path d="M-2 2C-22-14-44 7-71-15C-43-19-23-13-2 2M-9 0Q-30-10-61-13Q-32-8-9 0" fill-rule="evenodd"/>
+    </g>
+  </defs>
+  <g fill="url(#gold)">
+    <g transform="translate(250 110)">
+      <use href="#leaf"/><use href="#leaf" transform="scale(-1 1)"/>
+      <path fill-rule="evenodd" d="M0 0C-2-19-22-35 0-66C22-35 2-19 0 0M0-9Q3-32 0-58Q-3-32 0-9"/>
+    </g>
+    <path d="M24 136H67L172 276V157Q172 139 149 139V136H199V139Q176 139 176 157V311H172L51 150V287Q51 305 74 305V308H24V305Q47 305 47 287V155Q47 139 24 139Z"/>
+    <path d="M199 136H320L323 181H320C315 151 304 140 277 140H242V218H263Q289 218 289 190H292V250H289Q289 222 263 222H242V293Q242 305 270 305V308H199V305Q220 305 220 293V151Q220 139 199 139Z"/>
+    <path fill-rule="evenodd" d="M333 136H393C447 136 482 166 482 221C482 274 449 308 392 308H333V305Q354 305 354 293V151Q354 139 333 139ZM376 140V304H391C438 304 457 273 457 221C457 168 436 140 391 140Z"/>
+  </g>
+</svg>

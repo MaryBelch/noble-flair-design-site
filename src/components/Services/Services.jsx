@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from '../../context/I18nContext';
 import useScrollReveal from '../../hooks/useScrollReveal';
 import SectionTitle from '../UI/SectionTitle';
-import { NavLink } from 'react-router-dom';
 import services from '../../data/services.json';
 import ServiceDetail from './ServiceDetail';
 import { trackEvent } from '../../lib/analytics';
@@ -10,20 +9,25 @@ import './Services.css';
 
 export default function Services() {
   const { t, locale } = useTranslation();
-  const sectionRef = useScrollReveal([]);
   const [selectedService, setSelectedService] = useState(null);
+
+  const sectionRef = useScrollReveal([selectedService, locale]);
+  const showService = (id) => {
+    setSelectedService(id);
+    requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  };
 
   const briefLink = (serviceId) => {
     return `https://t.me/noble_flair_design_bot?start=brief_${serviceId}`;
   };
 
   const openDetail = (serviceId) => {
-    setSelectedService(serviceId);
+    showService(serviceId);
     trackEvent('interaction', 'click', `service_detail_${serviceId}`);
   };
 
   const closeDetail = () => {
-    setSelectedService(null);
+    showService(null);
   };
 
   // Show detail view when a service is selected
@@ -53,7 +57,7 @@ export default function Services() {
               >
                 <h3 className="services__card-title">{t(service.title_key)}</h3>
               </button>
-              {service.price && <span className="services__card-price">{service.price}</span>}
+              {service.price && <span className="services__card-price">{service.price.replace(/^від/, { uk: 'від', ru: 'от', en: 'from' }[locale])}</span>}
               <p className="services__card-desc">{t(service.desc_key)}</p>
               <div className="services__card-actions">
                 <button
@@ -71,9 +75,9 @@ export default function Services() {
                 >
                   {t('services.brief_btn')} →
                 </a>
-                <NavLink to="/contact" className="services__card-btn services__card-btn--contact" onClick={() => trackEvent('interaction', 'click', `contact_${service.id}`)}>
+                <a href="#contact" className="services__card-btn services__card-btn--contact" onClick={() => trackEvent('interaction', 'click', `contact_${service.id}`)}>
                   {t('services.cta')}
-                </NavLink>
+                </a>
               </div>
             </div>
           ))}

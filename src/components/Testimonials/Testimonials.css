@@ -76,7 +76,7 @@
 }
 
 .testimonials__card:hover {
-  border-color: rgba(212, 175, 55, 0.2);
+  border-color: rgba(201, 169, 106, 0.2);
 }
 
 /* Directional entrance: slide from right when going next, from left when prev */
@@ -120,7 +120,7 @@
 }
 
 .testimonials__stars {
-  color: var(--gold, #D4AF37);
+  color: var(--gold, #c9a96a);
   font-size: 1rem;
   letter-spacing: 4px;
   margin-bottom: 14px;
@@ -151,7 +151,7 @@
   height: 44px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--gold, #D4AF37);
+  border: 2px solid var(--gold, #c9a96a);
   flex-shrink: 0;
 }
 
@@ -194,7 +194,7 @@
 .testimonials__nav-btn:hover {
   border-color: var(--gold-main);
   color: var(--gold-main);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.1);
+  box-shadow: 0 0 12px rgba(201, 169, 106, 0.1);
 }
 
 .testimonials__nav-btn:active {

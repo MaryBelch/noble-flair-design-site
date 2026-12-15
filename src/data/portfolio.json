@@ -1,35 +1,55 @@
 [
   {
     "id": 1,
-    "title": "Корпоративна презентація TechCorp",
+    "title": {
+      "uk": "Корпоративна презентація TechCorp",
+      "ru": "Корпоративная презентация TechCorp",
+      "en": "TechCorp corporate presentation"
+    },
     "category": "presentations",
     "image": "/images/portfolio/design/presentation-1.jpg",
     "year": "2026"
   },
   {
     "id": 2,
-    "title": "Банер для Instagram-кампанії",
+    "title": {
+      "uk": "Банер для Instagram-кампанії",
+      "ru": "Баннер для Instagram",
+      "en": "Instagram campaign banner"
+    },
     "category": "banners",
     "image": "/images/portfolio/design/banner-1.jpg",
     "year": "2026"
   },
   {
     "id": 3,
-    "title": "Візитки для Beauty-салону",
+    "title": {
+      "uk": "Візитки для Beauty-салону",
+      "ru": "Визитки для салона красоты",
+      "en": "Beauty salon business cards"
+    },
     "category": "printing",
     "image": "/images/portfolio/printing/printing-1.jpg",
     "year": "2026"
   },
   {
     "id": 5,
-    "title": "Презентація для стартапу EcoFuture",
+    "title": {
+      "uk": "Презентація для стартапу EcoFuture",
+      "ru": "Презентация для стартапа EcoFuture",
+      "en": "EcoFuture startup presentation"
+    },
     "category": "presentations",
     "image": "/images/portfolio/design/presentation-2.jpg",
     "year": "2026"
   },
   {
     "id": 6,
-    "title": "Набір візиток та флаєрів",
+    "title": {
+      "uk": "Набір візиток та флаєрів",
+      "ru": "Визитки и флаеры",
+      "en": "Business cards and flyers"
+    },
     "category": "printing",
     "image": "/images/portfolio/printing/printing-2.jpg",
     "year": "2025"

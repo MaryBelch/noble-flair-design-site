@@ -23,7 +23,7 @@
 
 .blog__card--expanded {
   border-color: var(--card-accent, var(--gold-main));
-  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.15), 0 8px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px rgba(201, 169, 106, 0.15), 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .blog__card-header {
@@ -72,7 +72,7 @@
 .blog__card-content-inner {
   padding-top: 14px;
   margin-top: 14px;
-  border-top: 1px solid rgba(212, 175, 55, 0.12);
+  border-top: 1px solid rgba(201, 169, 106, 0.12);
 }
 
 .blog__card-content-inner p {
@@ -136,19 +136,4 @@
   .blog__card-title {
     font-size: 1rem;
   }
-}
-
-/* Стиль для ссылки на пост */
-.blog__card-title-link {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
-.blog__card-title-link:hover {
-  text-decoration: none;
-}
-
-.blog__card-title-link:active {
-  text-decoration: none;
 }

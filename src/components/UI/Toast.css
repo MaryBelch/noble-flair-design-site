@@ -38,7 +38,7 @@
 }
 
 .toast--warning {
-  border-color: rgba(212, 175, 55, 0.4);
+  border-color: rgba(201, 169, 106, 0.4);
 }
 
 .toast--info {
@@ -68,8 +68,8 @@
 }
 
 .toast--warning .toast__icon {
-  background: rgba(212, 175, 55, 0.2);
-  color: #D4AF37;
+  background: rgba(201, 169, 106, 0.2);
+  color: #c9a96a;
 }
 
 .toast--info .toast__icon {

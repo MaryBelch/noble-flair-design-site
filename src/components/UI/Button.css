@@ -4,14 +4,15 @@
   justify-content: center;
   gap: 8px;
   padding: 14px 32px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   font-family: var(--font-secondary);
   font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   transition: all var(--transition-base);
   cursor: pointer;
-  white-space: nowrap;
+  text-align: center;
+  max-width: 100%;
 }
 
 .btn--primary {
@@ -36,7 +37,7 @@
 }
 
 .btn--outline:hover {
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(201, 169, 106, 0.1);
   transform: translateY(-2px);
 }
 
@@ -84,7 +85,8 @@
 
 /* Gold filled — main CTA */
 .btn--gold {
-  background: var(--gold-gradient);
+  background: linear-gradient(135deg,#e0c285,#c9a96a 55%,#a98a4e);
+  box-shadow: 0 10px 30px -10px rgba(201,169,106,.55);
   color: var(--color-bg);
   border: none;
   font-weight: 600;

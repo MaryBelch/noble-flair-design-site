@@ -15,7 +15,7 @@
   align-items: center;
   gap: 6px;
   background: none;
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(201, 169, 106, 0.25);
   border-radius: 8px;
   color: var(--gold-main);
   font-family: 'Inter', sans-serif;
@@ -28,7 +28,7 @@
 }
 
 .service-detail__back-btn:hover {
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(201, 169, 106, 0.1);
   border-color: var(--gold-main);
 }
 
@@ -44,7 +44,7 @@
   text-align: center;
   margin-bottom: 48px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  border-bottom: 1px solid rgba(201, 169, 106, 0.12);
 }
 
 .service-detail__hero-icon {
@@ -53,8 +53,8 @@
   justify-content: center;
   width: 72px;
   height: 72px;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(201, 169, 106, 0.08);
+  border: 1px solid rgba(201, 169, 106, 0.2);
   border-radius: 20px;
   font-size: 2rem;
   margin-bottom: 20px;
@@ -137,7 +137,7 @@
 }
 
 .service-detail__feature:hover {
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(201, 169, 106, 0.3);
 }
 
 .service-detail__feature-icon {
@@ -147,8 +147,8 @@
   width: 44px;
   height: 44px;
   min-width: 44px;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(201, 169, 106, 0.08);
+  border: 1px solid rgba(201, 169, 106, 0.2);
   border-radius: 12px;
   font-size: 1.2rem;
 }
@@ -191,7 +191,7 @@
 }
 
 .service-detail__subcat:hover {
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(201, 169, 106, 0.3);
   transform: translateY(-3px);
 }
 
@@ -203,8 +203,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.02));
-  border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+  background: linear-gradient(135deg, rgba(201, 169, 106, 0.06), rgba(201, 169, 106, 0.02));
+  border-bottom: 1px solid rgba(201, 169, 106, 0.08);
 }
 
 .service-detail__subcat-icon {
@@ -214,7 +214,7 @@
 
 .service-detail__subcat-placeholder {
   font-size: 0.65rem;
-  color: rgba(212, 175, 55, 0.35);
+  color: rgba(201, 169, 106, 0.35);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -250,14 +250,14 @@
   align-items: center;
   gap: 10px;
   padding: 28px 16px;
-  background: rgba(212, 175, 55, 0.04);
-  border: 1px solid rgba(212, 175, 55, 0.12);
+  background: rgba(201, 169, 106, 0.04);
+  border: 1px solid rgba(201, 169, 106, 0.12);
   border-radius: 14px;
   transition: border-color 0.2s;
 }
 
 .service-detail__gallery-item:hover {
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(201, 169, 106, 0.3);
 }
 
 .service-detail__gallery-icon {

@@ -1,5 +1,5 @@
 .newsletter {
-  background: linear-gradient(180deg, var(--color-bg) 0%, rgba(212, 175, 55, 0.03) 50%, var(--color-bg) 100%);
+  background: linear-gradient(180deg, var(--color-bg) 0%, rgba(201, 169, 106, 0.03) 50%, var(--color-bg) 100%);
 }
 
 .newsletter__content {
