@@ -13,7 +13,7 @@ import AmbientEffects from './components/UI/AmbientEffects';
 import Instagram from './components/Instagram/Instagram';
 // import LeadMagnet from './components/LeadMagnet/LeadMagnet';
 import Blog from './components/Blog/Blog';
-import { trackPageView } from './lib/analytics';
+import AnalyticsChoice from './components/UI/AnalyticsChoice';
 import './styles/global.css';
 
 // Eager-loaded sections
@@ -88,10 +88,7 @@ function AppContent() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Track page view on mount
-  useEffect(() => {
-    trackPageView(window.location.pathname);
-  }, []);
+
 
   // Dynamic SEO title + meta per locale
   useEffect(() => {
@@ -174,6 +171,7 @@ function AppContent() {
         </main>
         <Suspense fallback={<div style={{ minHeight: 100 }} />}><TranslatedErrorBoundary><AdminPanel /></TranslatedErrorBoundary></Suspense>
         <Suspense fallback={<div style={{ minHeight: 100 }} />}><TranslatedErrorBoundary><Footer /></TranslatedErrorBoundary></Suspense>
+        <AnalyticsChoice />
         <ScrollToTop />
         <SWUpdateNotification />
       </div>

@@ -1,5 +1,4 @@
 import { initializeApp } from 'firebase/app';
-import { getAnalytics, isSupported } from 'firebase/analytics';
 
 // Firebase config — reads from env vars with fallback to hardcoded values
 const firebaseConfig = {
@@ -33,13 +32,4 @@ export async function getDbInstance() {
   return _db;
 }
 
-// Lazy-init analytics — fails silently in unsupported environments (extensions, SSR)
-let analytics = null;
-isSupported().then((supported) => {
-  if (supported && import.meta.env.PROD && location.hostname === 'marybelch.github.io') {
-    analytics = getAnalytics(app);
-  }
-}).catch(() => {});
-
-export { analytics };
 export default app;

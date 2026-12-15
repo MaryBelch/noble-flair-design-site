@@ -3,7 +3,7 @@ import useScrollReveal from '../../hooks/useScrollReveal';
 import './Footer.css';
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const sectionRef = useScrollReveal([]);
 
   return (
@@ -56,6 +56,9 @@ export default function Footer() {
 
       <div className="container footer__bottom">
         <p>{t('footer.rights')}</p>
+        <button className="analytics-settings" onClick={() => window.dispatchEvent(new Event('nfd:privacy'))}>
+          {{uk:'Налаштування аналітики', ru:'Настройки аналитики', en:'Analytics settings'}[locale]}
+        </button>
       </div>
     </footer>
   );

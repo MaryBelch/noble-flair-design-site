@@ -121,7 +121,7 @@ export default function Contact() {
             <div className="contact__brief-cta">
               <p>{t('contact.brief_cta')}</p>
               <a
-                href="https://t.me/noble_flair_design_bot?start=brief"
+                href="https://t.me/noble_flair_design_bot?start=brief" onClick={() => trackEvent('interaction', 'contact_brief_click', 'contact_section')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__brief-btn"
@@ -134,7 +134,7 @@ export default function Contact() {
 
           <div className="contact__links">
               <a
-                href="https://t.me/noble_flair_design_bot"
+                href="https://t.me/noble_flair_design_bot" onClick={() => trackEvent('interaction', 'contact_telegram_click', 'contact_section')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__link card-hover"
@@ -152,7 +152,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://www.instagram.com/maryna_design_nfd/"
+                href="https://www.instagram.com/maryna_design_nfd/" onClick={() => trackEvent('interaction', 'contact_instagram_click', 'contact_section')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__link card-hover"
@@ -169,7 +169,7 @@ export default function Contact() {
                 </div>
               </a>
 
-              <a href="mailto:maryna.nfd@gmail.com" className="contact__link card-hover">
+              <a href="mailto:maryna.nfd@gmail.com" onClick={() => trackEvent('interaction', 'contact_email_click', 'contact_section')} className="contact__link card-hover">
                 <div className="contact__link-icon" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <title>{t('contact.email')}</title>

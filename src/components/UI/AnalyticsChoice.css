@@ -1,0 +1,17 @@
+.analytics-choice {
+  position: fixed; z-index: 995; bottom: 14px; left: 50%; transform: translateX(-50%);
+  width: min(850px, calc(100% - 24px)); padding: 16px 20px; display: flex;
+  align-items: center; gap: 12px; color: var(--color-text-primary);
+  background: #1a1410; border: 1px solid var(--color-border); border-radius: 18px;
+  box-shadow: 0 6px 32px #0008;
+}
+.analytics-choice p { font-size: 13px; line-height: 1.5; }
+.analytics-choice a, .analytics-settings { color: var(--gold-light); text-decoration: underline; }
+.analytics-settings { font-size: 13px; cursor: pointer; }
+.analytics-choice button { color: var(--gold-light); border: 1px solid var(--gold-main); padding: 10px 15px; border-radius: 40px; cursor: pointer; font-size: 14px; }
+.analytics-choice button:hover { background: #302316; }
+@media (max-width: 720px) {
+  .analytics-choice { flex-wrap: wrap; padding: 12px; gap: 8px; }
+  .analytics-choice p { width: 100%; }
+  .analytics-choice button { flex: 1; padding: 9px 4px; }
+}
