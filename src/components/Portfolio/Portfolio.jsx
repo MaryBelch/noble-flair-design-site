@@ -11,16 +11,17 @@ const labels = {
   en: ['Studio concepts','Brief','Design approach','Next project','Close','Studio concept']
 };
 
-export function ProjectGrid({ items, featured = false }) {
+export function ProjectGrid({ items, mixed = false, featured = false }) {
   const groups = items.filter(p=>p.category==='creatives');
   const regular = items.filter(p=>p.category!=='creatives');
+  if (mixed && groups.length && regular.length) return <Stories groups={groups} regular={regular} />;
   return <>
     {groups.length>0 && <Stories groups={groups} />}
     {regular.length>0 && <RegularGrid items={regular} featured={featured} />}
   </>;
 }
 
-function RegularGrid({items,featured}) {
+function RegularGrid({items,featured, inserts = []}) {
   const { t, locale } = useTranslation();
   const dialog = useRef(null);
   const [index, setIndex] = useState(0);
@@ -33,9 +34,7 @@ function RegularGrid({items,featured}) {
     dialog.current.scrollTop = 0;
     trackEvent('interaction', 'project_view', items[i].id);
   }
-  return <>
-    <div className={featured ? 'nfd-feature' : 'nfd-grid'}>
-      {items.map((p,i) => (
+  const cards = items.map((p,i) => (
         <button className="portfolio__item" key={p.id} onClick={() => open(i)} aria-haspopup="dialog">
           <span className="nfd-image">
             <img width="720" height="480" src={image(p,720)} alt={p[locale].title}
@@ -48,8 +47,14 @@ function RegularGrid({items,featured}) {
             <span aria-hidden="true">↗</span>
           </span>
         </button>
-      ))}
-    </div>
+  ));
+  // Space the Story sets evenly while keeping a stable reading and tab order.
+  inserts.forEach((tile,i) => {
+    const slot = Math.round((i + 0.5) * items.length / inserts.length);
+    cards.splice(slot + i, 0, tile);
+  });
+  return <>
+    <div className={featured ? 'nfd-feature' : 'nfd-grid'}>{cards}</div>
     <dialog ref={dialog} className="nfd-case" aria-label={project[locale].title}
       onClick={e => {if (e.target === dialog.current) dialog.current.close()}}>
       <article>
@@ -81,11 +86,11 @@ export default function Portfolio() {
         <button key={cat} id={'portfolio-tab-'+cat} aria-pressed={filter===cat}
           onClick={() => {setFilter(cat);trackEvent('interaction','filter',cat)}}>{t('portfolio.'+cat)}</button>)}
     </div>
-    <ProjectGrid key={filter} items={portfolio.filter(p => filter==='all'||p.category===filter)} />
+    <ProjectGrid mixed={filter==='all'} key={filter} items={portfolio.filter(p => filter==='all'||p.category===filter)} />
   </section>;
 }
 
-function Stories({groups}) {
+function Stories({groups,regular}) {
   const {t,locale}=useTranslation();
   const [current,setCurrent]=useState(0);
   const viewer=useRef(null);
@@ -105,16 +110,35 @@ function Stories({groups}) {
     viewer.current.scrollTop=0;
     trackEvent('interaction','creative_view',groups[Math.floor(index/6)].id+'-'+(index%6+1));
   }
-  return <div className="stories">
-    <small className="nfd-kicker">{t('portfolio.creatives')} · {total}</small>
-    {groups.map((p,k)=><section key={p.id}>
-      <h3>{p.id.toUpperCase()} · {p[locale].title}</h3>
-      <div className="story-grid">
-        {Array.from({length:6},(_,j)=><button key={j} aria-haspopup="dialog" onClick={()=>show(k*6+j)}>
-          <img loading="lazy" src={src(k*6+j)} alt={p[locale].title+' · '+(j+1)+' / 6'} />
-        </button>)}
+  const thumbnails = (p,k,offset,count) => (
+    <div className="story-grid">
+      {Array.from({length:count},(_,j)=>{
+        const i=k*6+offset+j;
+        return <button key={i} aria-haspopup="dialog" onClick={()=>show(i)}>
+          <img loading="lazy" src={src(i)} alt={p[locale].title+' · '+(offset+j+1)+' / 6'} />
+        </button>;
+      })}
+    </div>
+  );
+  const inserts = regular && [0,3].flatMap(offset=>groups.map((p,k)=>
+    <div className="story-trio" key={p.id+offset}>
+      {thumbnails(p,k,offset,3)}
+      <div className="nfd-caption">
+        <span><small>{t('portfolio.creatives')}</small>
+          <strong>{p.id.toUpperCase()}</strong> {p[locale].title}
+        </span>
       </div>
-    </section>)}
+    </div>
+  ));
+  return <>
+    {regular ? <RegularGrid items={regular} inserts={inserts} /> :
+      <div className="stories">
+        <small className="nfd-kicker">{t('portfolio.creatives')} · {total}</small>
+        {groups.map((p,k)=><section key={p.id}>
+          <h3>{p.id.toUpperCase()} · {p[locale].title}</h3>
+          {thumbnails(p,k,0,6)}
+        </section>)}
+      </div>}
     <dialog className="story-view" ref={viewer} aria-label={t('portfolio.creatives')}
       onClick={e=>{if(e.target===viewer.current)viewer.current.close()}}
       onKeyDown={e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)}}>
@@ -138,5 +162,5 @@ function Stories({groups}) {
         <p>{group[locale].brief} {group[locale].solution}</p>
       </article>
     </dialog>
-  </div>
+  </>
 }
