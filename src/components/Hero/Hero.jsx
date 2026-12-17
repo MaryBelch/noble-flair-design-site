@@ -1,133 +1,30 @@
-import studioMark from './nfd-mark-1.7.svg';
-import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslation } from '../../context/I18nContext';
-import useScrollReveal from '../../hooks/useScrollReveal';
+import { ProjectGrid } from '../Portfolio/Portfolio';
+import projects from '../../data/portfolio.json';
 import Button from '../UI/Button';
-import { trackEvent } from '../../lib/analytics';
 import './Hero.css';
 
-const TYPING_SPEED = 60;
+const copy = {
+  uk: ['Ваш бренд','у друці й онлайн','Створюємо візитки, меню та фотокниги. Оформлюємо презентації, рекламу й сайти в єдиному стилі.','Дивитися роботи'],
+  ru: ['Ваш бренд','в печати и онлайн','Создаём визитки, меню и фотокниги. Оформляем презентации, рекламу и сайты в едином стиле.','Смотреть работы'],
+  en: ['Your brand','in print and online','We design business cards, menus and photo books. We bring the same visual identity to presentations, campaigns and websites.','Explore projects']
+};
 
 export default function Hero() {
-  const { t, locale } = useTranslation();
-  const sectionRef = useScrollReveal([locale], 0.15);
-  const bgRef = useRef(null);
-  const contentRef = useRef(null);
-  const scrollRafRef = useRef(null);
-  const mouseRafRef = useRef(null);
-  const scrollRef = useRef(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [typingDone, setTypingDone] = useState(false);
-
-  /* ── Typing animation for subtitle ── */
-  useEffect(() => {
-    const text = t('hero.subtitle');
-    let index = 0;
-    setDisplayedText('');
-    setTypingDone(false);
-
-    // Small delay so entrance animation can start revealing
-    const startTimeout = setTimeout(() => {
-      const interval = setInterval(() => {
-        index++;
-        setDisplayedText(text.slice(0, index));
-        if (index >= text.length) {
-          clearInterval(interval);
-          setTypingDone(true);
-        }
-      }, TYPING_SPEED);
-    }, 400);
-
-    return () => clearTimeout(startTimeout);
-  }, [t, locale]);
-
-  /* ── Scroll-based parallax on background (rAF-throttled) ── */
-  useEffect(() => {
-    const bg = bgRef.current;
-    if (!bg) return;
-
-    const handleScroll = () => {
-      scrollRef.current = window.scrollY;
-      // Schedule rAF if not already pending
-      if (!scrollRafRef.current) {
-        scrollRafRef.current = requestAnimationFrame(() => {
-          const offset = scrollRef.current * 0.35;
-          bg.style.transform = `translateY(${offset}px)`;
-          scrollRafRef.current = null;
-        });
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (scrollRafRef.current) {
-        cancelAnimationFrame(scrollRafRef.current);
-      }
-    };
-  }, []);
-
-  /* ── Mouse-based parallax on content (rAF-throttled) ── */
-  const handleMouseMove = useCallback((e) => {
-    if (!contentRef.current) return;
-    if (mouseRafRef.current) return; // skip if rAF is pending
-
-    mouseRafRef.current = requestAnimationFrame(() => {
-      const { clientX, clientY } = e;
-      const x = (clientX / window.innerWidth - 0.5) * 6;
-      const y = (clientY / window.innerHeight - 0.5) * 6;
-      contentRef.current.style.transform = `translate(${x}px, ${y}px)`;
-      mouseRafRef.current = null;
-    });
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    if (!contentRef.current) return;
-    contentRef.current.style.transform = 'translate(0, 0)';
-  }, []);
-
-  return (
-    <section
-      id="hero"
-      className="hero"
-      ref={sectionRef}
-      role="region"
-      aria-label="Noble Flair Design"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div className="hero__bg" ref={bgRef} />
-      <div className="hero__overlay" />
-
-      <div className="container hero__content" ref={contentRef}>
-        <div className="hero__copy">
-        <p className="hero__subtitle hero__animate">
-          {displayedText}
-          <span className={`hero__cursor ${typingDone ? 'hero__cursor--blink' : ''}`} aria-hidden="true">|</span>
-        </p>
-
-        <h1 className="hero__title hero__animate">
-          Noble <em>Flair</em> Design
-        </h1>
-
-        <p className="hero__description hero__animate">{t('hero.description')}</p>
-
-        <div className="hero__actions hero__animate">
-          <Button variant="gold" href="#services" onClick={() => trackEvent('interaction', 'click', 'hero_services')}>
-            {t('hero.cta_services')}
-          </Button>
-          <Button variant="outline" href="#portfolio" onClick={() => trackEvent('interaction', 'click', 'hero_portfolio')}>
-            {t('hero.cta_portfolio')}
-          </Button>
+  const { t,locale } = useTranslation();
+  const [title,accent,desc,cta] = copy[locale];
+  return <section id="hero" className="nfd-hero">
+    <div className="container">
+      <div>
+        <small className="nfd-kicker">Noble Flair Design</small>
+        <h1>{title} <em>{accent}</em></h1>
+        <p>{desc}</p>
+        <div className="nfd-actions">
+          <Button variant="gold" href="#contact">{t('hero.cta_project')}</Button>
+          <Button variant="outline" href="#portfolio">{cta} ↓</Button>
         </div>
-        </div>
-        <img className="hero__art" src={studioMark} alt="" fetchPriority="high" />
       </div>
-
-      <div className="hero__scroll-indicator" aria-hidden="true">
-        <span className="hero__scroll-text">{t('hero.scroll_label')}</span>
-        <div className="hero__scroll-line" />
-      </div>
-    </section>
-  );
+      <ProjectGrid items={[projects.find(p => p.id === 'luma')]} featured />
+    </div>
+  </section>;
 }

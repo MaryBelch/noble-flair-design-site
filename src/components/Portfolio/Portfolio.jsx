@@ -1,127 +1,77 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from '../../context/I18nContext';
-import useScrollReveal from '../../hooks/useScrollReveal';
-import SectionTitle from '../UI/SectionTitle';
 import { trackEvent } from '../../lib/analytics';
 import portfolio from '../../data/portfolio.json';
+import Button from '../UI/Button';
 import './Portfolio.css';
 
-const CATEGORIES = ['all', 'presentations', 'banners', 'printing', 'websites'].filter(cat => cat === 'all' || portfolio.some(item => item.category === cat));
-
-const GRADIENTS = {
-  presentations: 'linear-gradient(135deg, #D4AF37 0%, #8B6914 50%, #3d2b0a 100%)',
-  banners: 'linear-gradient(135deg, #2a1f5e 0%, #6B3FA0 50%, #2a1f5e 100%)',
-  printing: 'linear-gradient(135deg, #1a3a3a 0%, #2d6a6a 50%, #1a3a3a 100%)',
-  websites: 'linear-gradient(135deg, #0a2a4a 0%, #1a6a9a 50%, #0a2a4a 100%)',
+const labels = {
+  uk: ['Концепти студії','Завдання','Рішення','Наступний проєкт','Закрити','Концепт студії'],
+  ru: ['Концепты студии','Задача','Решение','Следующий проект','Закрыть','Концепт студии'],
+  en: ['Studio concepts','Brief','Design approach','Next project','Close','Studio concept']
 };
 
-const ICONS = {
-  presentations: '📊',
-  banners: '🎯',
-  printing: '📄',
-  websites: '🌐',
-};
-
-function PlaceholderImage({ category, title }) {
-  const { t } = useTranslation();
-  const catLabel = t(`portfolio.${category}`);
-  return (
-    <div
-      className="portfolio__item-placeholder"
-      style={{ background: GRADIENTS[category] || GRADIENTS.presentations }}
-      aria-label={`${catLabel}: ${title}`}
-      role="img"
-    >
-      <div className="portfolio__placeholder-content">
-        <span className="portfolio__placeholder-icon" aria-hidden="true">{ICONS[category] || '✨'}</span>
-        <span className="portfolio__placeholder-cat">{catLabel}</span>
-        <span className="portfolio__placeholder-title">{title}</span>
-      </div>
+export function ProjectGrid({ items, featured = false }) {
+  const { t, locale } = useTranslation();
+  const dialog = useRef(null);
+  const [index, setIndex] = useState(0);
+  const [,brief,solution,next,close,concept] = labels[locale];
+  const project = items[index] || items[0];
+  const image = (p, width) => import.meta.env.BASE_URL + 'images/projects/' + p.id + '-' + width + '.jpg';
+  function open(i) {
+    setIndex(i);
+    if (!dialog.current.open) dialog.current.showModal();
+    dialog.current.scrollTop = 0;
+    trackEvent('interaction', 'project_view', items[i].id);
+  }
+  return <>
+    <div className={featured ? 'nfd-feature' : 'nfd-grid'}>
+      {items.map((p,i) => (
+        <button className="portfolio__item" key={p.id} onClick={() => open(i)} aria-haspopup="dialog">
+          <span className="nfd-image">
+            <img width="720" height="480" src={image(p,720)} alt={p[locale].title}
+              srcSet={image(p,720)+' 720w, '+image(p,1440)+' 1440w'} sizes="(max-width:760px) 94vw, 46vw"
+              loading={featured ? 'eager' : 'lazy'} />
+          </span>
+          <span className="nfd-caption">
+            <span><small>{featured ? concept : t('portfolio.'+p.category)}</small>
+            <strong>{p.id.toUpperCase()}</strong> {p[locale].title}</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </button>
+      ))}
     </div>
-  );
+    <dialog ref={dialog} className="nfd-case" aria-label={project[locale].title}
+      onClick={e => {if (e.target === dialog.current) dialog.current.close()}}>
+      <article>
+        <button className="nfd-close" aria-label={close} onClick={() => dialog.current.close()}>×</button>
+        <img src={image(project,1440)} loading="lazy" alt={project[locale].title} />
+        <div>
+          <small>{concept} · {project.id.toUpperCase()}</small>
+          <h2>{project[locale].title}</h2>
+          <h3>{brief}</h3><p>{project[locale].brief}</p>
+          <h3>{solution}</h3><p>{project[locale].solution}</p>
+          <div className="nfd-actions">
+            <Button variant="gold" href="#contact" onClick={() => dialog.current.close()}>{t('hero.cta_project')}</Button>
+            {items.length > 1 && <button onClick={() => open((index+1)%items.length)}>{next} →</button>}
+          </div>
+        </div>
+      </article>
+    </dialog>
+  </>;
 }
 
 export default function Portfolio() {
-  const { t, locale } = useTranslation();
-  const sectionRef = useScrollReveal([]);
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [filtered, setFiltered] = useState(portfolio);
-  const [animating, setAnimating] = useState(false);
-  const prevCategory = useRef('all');
-
-  useEffect(() => {
-    // Animate out, then swap data, then animate in
-    if (activeCategory === prevCategory.current) return;
-
-    setAnimating(true);
-    const timeout = setTimeout(() => {
-      if (activeCategory === 'all') {
-        setFiltered(portfolio);
-      } else {
-        setFiltered(portfolio.filter((item) => item.category === activeCategory));
-      }
-      prevCategory.current = activeCategory;
-      // Small delay to trigger re-render before removing animation class
-      requestAnimationFrame(() => {
-        setAnimating(false);
-      });
-    }, 250);
-
-    return () => clearTimeout(timeout);
-  }, [activeCategory]);
-
-  return (
-    <section id="portfolio" className="section portfolio" ref={sectionRef} role="region" aria-label={t('portfolio.title')}>
-      <div className="container">
-        <SectionTitle titleKey="portfolio.title" subtitleKey="portfolio.subtitle" />
-
-        <div className="portfolio__filters fade-in" role="tablist" aria-label={t('portfolio.filter_aria')}>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              id={`portfolio-tab-${cat}`}
-              className={`portfolio__filter-btn ${activeCategory === cat ? 'portfolio__filter-btn--active' : ''}`}
-              onClick={() => {
-                trackEvent('interaction', 'filter', cat);
-                setActiveCategory(cat);
-              }}
-              role="tab"
-              aria-selected={activeCategory === cat}
-              aria-controls="portfolio-grid"
-            >
-              {t(`portfolio.${cat}`)}
-            </button>
-          ))}
-        </div>
-
-        <div
-          id="portfolio-grid"
-          className={`portfolio__grid ${animating ? 'portfolio__grid--animating' : ''}`}
-          role="tabpanel"
-          aria-labelledby={`portfolio-tab-${activeCategory}`}
-        >
-          {filtered.map((item, i) => (
-            <div
-              key={item.id}
-              className="portfolio__item"
-              style={animating ? {} : { animationDelay: `${i * 0.06}s` }}
-            >
-              <div className="portfolio__item-image">
-                <PlaceholderImage category={item.category} title={item.title[locale]} />
-
-              </div>
-              <div className="portfolio__item-info">
-                <h3 className="portfolio__item-title">{item.title[locale]}</h3>
-                <span className="portfolio__item-category">{t(`portfolio.${item.category}`)}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <p className="portfolio__empty">{t('portfolio.empty')}</p>
-        )}
-      </div>
-    </section>
-  );
+  const { t,locale } = useTranslation();
+  const [filter,setFilter] = useState('all');
+  return <section id="portfolio" className="section container">
+    <small className="nfd-kicker">{labels[locale][0]}</small>
+    <h2>{t('portfolio.title')}</h2>
+    <div className="nfd-filters" role="group" aria-label={t('portfolio.filter_aria')}>
+      {['all','printing','presentations','banners','websites'].map(cat =>
+        <button key={cat} id={'portfolio-tab-'+cat} aria-pressed={filter===cat}
+          onClick={() => {setFilter(cat);trackEvent('interaction','filter',cat)}}>{t('portfolio.'+cat)}</button>)}
+    </div>
+    <ProjectGrid key={filter} items={portfolio.filter(p => filter==='all'||p.category===filter)} />
+  </section>;
 }

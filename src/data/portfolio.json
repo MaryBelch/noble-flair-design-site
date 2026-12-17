@@ -1,57 +1,116 @@
 [
   {
-    "id": 1,
-    "title": {
-      "uk": "Корпоративна презентація TechCorp",
-      "ru": "Корпоративная презентация TechCorp",
-      "en": "TechCorp corporate presentation"
-    },
+    "id": "forma",
     "category": "presentations",
-    "image": "/images/portfolio/design/presentation-1.jpg",
-    "year": "2026"
+    "uk": {
+      "title": "Презентація архітектурного бюро",
+      "brief": "Показати інвестору будівлю в цілому й пояснити логіку планування поверхів.",
+      "solution": "Чергуємо повноформатні фото фасаду зі схемами на світлому тлі. Лимонний квадрат і великі номери позначають початок кожного розділу."
+    },
+    "ru": {
+      "title": "Презентация архитектурного бюро",
+      "brief": "Показать инвестору здание целиком и объяснить логику планировки этажей.",
+      "solution": "Чередуем полноформатные фотографии фасада со схемами на светлом фоне. Лимонный квадрат и крупные номера отмечают начало каждого раздела."
+    },
+    "en": {
+      "title": "Architecture pitch deck",
+      "brief": "Help an investor see the building as a whole and understand how each floor works.",
+      "solution": "Full-bleed exterior shots alternate with plans on a light background. A citron square and oversized numbers mark the start of each chapter."
+    }
   },
   {
-    "id": 2,
-    "title": {
-      "uk": "Банер для Instagram-кампанії",
-      "ru": "Баннер для Instagram",
-      "en": "Instagram campaign banner"
+    "id": "mare",
+    "category": "printing",
+    "uk": {
+      "title": "Фотокнига про Санторіні",
+      "brief": "Зібрати світлини з подорожі в історію одного дня на острові.",
+      "solution": "Ліву сторінку віддаємо панорамі. Праворуч залишаємо місце для деталей прогулянки. Білі поля перегукуються з фасадами будинків."
     },
+    "ru": {
+      "title": "Фотокнига о Санторини",
+      "brief": "Собрать снимки из путешествия в историю одного дня на острове.",
+      "solution": "Левую страницу отдаём панораме. Справа оставляем место для деталей прогулки. Белые поля перекликаются с фасадами домов."
+    },
+    "en": {
+      "title": "Santorini photo book",
+      "brief": "Turn a collection of travel photographs into the story of a day on the island.",
+      "solution": "A panoramic view fills the left page. Smaller frames on the right pick out details along the walk. Wide white margins echo the whitewashed houses."
+    }
+  },
+  {
+    "id": "zest",
     "category": "banners",
-    "image": "/images/portfolio/design/banner-1.jpg",
-    "year": "2026"
+    "uk": {
+      "title": "Рекламна серія для лимонаду",
+      "brief": "Допомогти покупцеві розрізнити смаки напою за один погляд.",
+      "solution": "Кожному смаку даємо власний колір і зріз цитруса. Діагональ банки та сплески газованої води поєднують три макети в серію."
+    },
+    "ru": {
+      "title": "Рекламная серия для лимонада",
+      "brief": "Помочь покупателю различить вкусы напитка с первого взгляда.",
+      "solution": "Каждому вкусу даём свой цвет и срез цитруса. Диагональ банки и брызги газированной воды объединяют три макета в серию."
+    },
+    "en": {
+      "title": "Sparkling citrus campaign",
+      "brief": "Make each flavour easy to recognise at a glance.",
+      "solution": "Each poster pairs a distinct background colour with a slice of fruit. Tilted cans and sprays of sparkling water tie the three layouts together."
+    }
   },
   {
-    "id": 3,
-    "title": {
-      "uk": "Візитки для Beauty-салону",
-      "ru": "Визитки для салона красоты",
-      "en": "Beauty salon business cards"
-    },
+    "id": "luma",
     "category": "printing",
-    "image": "/images/portfolio/printing/printing-1.jpg",
-    "year": "2026"
+    "uk": {
+      "title": "Візитки квіткової майстерні",
+      "brief": "Передати характер авторських букетів на маленькій картці, яку вкладають у паковання.",
+      "solution": "Тонкі лінії ірису повторюються на обох боках. На темно-зеленому тлі квітка нагадує золоте тиснення, на молочному стає легкою ілюстрацією."
+    },
+    "ru": {
+      "title": "Визитки цветочной мастерской",
+      "brief": "Передать характер авторских букетов на небольшой карточке, которую вкладывают в упаковку.",
+      "solution": "Тонкие линии ириса повторяются с обеих сторон. На тёмно-зелёном фоне цветок напоминает золотое тиснение, на молочном становится лёгкой иллюстрацией."
+    },
+    "en": {
+      "title": "Florist business cards",
+      "brief": "Capture the character of a bespoke bouquet on a small card tucked into the wrapping.",
+      "solution": "An iris connects the two sides. Its fine lines suggest gold foil on forest green and a delicate botanical sketch on ivory."
+    }
   },
   {
-    "id": 5,
-    "title": {
-      "uk": "Презентація для стартапу EcoFuture",
-      "ru": "Презентация для стартапа EcoFuture",
-      "en": "EcoFuture startup presentation"
-    },
-    "category": "presentations",
-    "image": "/images/portfolio/design/presentation-2.jpg",
-    "year": "2026"
-  },
-  {
-    "id": 6,
-    "title": {
-      "uk": "Набір візиток та флаєрів",
-      "ru": "Визитки и флаеры",
-      "en": "Business cards and flyers"
-    },
+    "id": "kolo",
     "category": "printing",
-    "image": "/images/portfolio/printing/printing-2.jpg",
-    "year": "2025"
+    "uk": {
+      "title": "Меню та картка гостя кав’ярні",
+      "brief": "Зв’язати меню на стійці з карткою, яку гість забирає із собою.",
+      "solution": "Кола нагадують слід від чашки. На меню вони обрамляють назву, а на маленькій картці стають впізнаваним візерунком."
+    },
+    "ru": {
+      "title": "Меню и карта гостя кофейни",
+      "brief": "Связать меню на стойке с карточкой, которую гость забирает с собой.",
+      "solution": "Круги напоминают след от чашки. На меню они обрамляют название, а на маленькой карточке становятся узнаваемым узором."
+    },
+    "en": {
+      "title": "Café menu and loyalty card",
+      "brief": "Connect the menu on the counter with the card a guest takes home.",
+      "solution": "Concentric rings recall the mark a coffee cup leaves behind. They frame the name on the menu and form a signature pattern on the pocket-sized card."
+    }
+  },
+  {
+    "id": "sova",
+    "category": "websites",
+    "uk": {
+      "title": "Головна сторінка майстерні кераміки",
+      "brief": "Показати фактуру ручної роботи й запросити відвідувача переглянути колекцію.",
+      "solution": "Велику фотографію вази врівноважує короткий заголовок. Унизу видно інші вироби, а теплі відтінки глини об’єднують каталог."
+    },
+    "ru": {
+      "title": "Главная страница мастерской керамики",
+      "brief": "Показать фактуру ручной работы и пригласить посетителя посмотреть коллекцию.",
+      "solution": "Крупную фотографию вазы уравновешивает короткий заголовок. Внизу видны другие изделия, а тёплые оттенки глины объединяют каталог."
+    },
+    "en": {
+      "title": "Ceramics studio homepage",
+      "brief": "Show the texture of handmade stoneware and invite visitors to explore the collection.",
+      "solution": "A short headline balances a close-up of a sculptural vase. Smaller pieces peek into view below, connected by a palette of warm clay tones."
+    }
   }
 ]

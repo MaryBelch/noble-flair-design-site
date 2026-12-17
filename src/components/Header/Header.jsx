@@ -31,7 +31,6 @@ export default function Header() {
     { key: 'services', href: '#services' },
     { key: 'portfolio', href: '#portfolio' },
     { key: 'course', href: '#course' },
-    { key: 'testimonials', href: '#testimonials' },
     { key: 'faq', href: '#faq' },
     { key: 'vacancies', href: '#vacancies' },
     { key: 'contact', href: '#contact' },

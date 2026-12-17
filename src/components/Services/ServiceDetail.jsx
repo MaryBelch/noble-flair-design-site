@@ -1,3 +1,5 @@
+import { ProjectGrid } from '../Portfolio/Portfolio';
+import projects from '../../data/portfolio.json';
 import { useTranslation } from '../../context/I18nContext';
 import servicesDetail from '../../data/services-detail.json';
 import './ServiceDetail.css';
@@ -83,14 +85,9 @@ export default function ServiceDetail({ serviceId, onBack }) {
         {service.gallery && (
           <div className="service-detail__section">
             <h3 className="service-detail__section-title">{t('services-detail.gallery')}</h3>
-            <div className="service-detail__gallery">
-              {service.gallery.map((item, i) => (
-                <div key={i} className="service-detail__gallery-item">
-                  <span className="service-detail__gallery-icon">{item.icon}</span>
-                  <span className="service-detail__gallery-label">{getText(item.label)}</span>
-                </div>
-              ))}
-            </div>
+            <ProjectGrid items={projects.filter(p => serviceId === 'design'
+              ? ['presentations','banners'].includes(p.category)
+              : p.category === serviceId)} />
           </div>
         )}
 

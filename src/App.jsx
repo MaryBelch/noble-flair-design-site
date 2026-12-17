@@ -24,7 +24,6 @@ import Contact from './components/Contact/Contact';
 
 // Lazy-loaded sections (below the fold)
 const Course = lazy(() => import('./components/Course/Course'));
-const Testimonials = lazy(() => import('./components/Testimonials/Testimonials'));
 const Portfolio = lazy(() => import('./components/Portfolio/Portfolio'));
 const FAQ = lazy(() => import('./components/FAQ/FAQ'));
 const Vacancies = lazy(() => import('./components/Vacancies/Vacancies'));
@@ -155,12 +154,11 @@ function AppContent() {
         <main id="main-content">
           <ErrorBoundary>
             <Hero />
+            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Portfolio /></TranslatedErrorBoundary></Suspense>
             <About />
             <TranslatedErrorBoundary><Services /></TranslatedErrorBoundary>
-            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Portfolio /></TranslatedErrorBoundary></Suspense>
             <TranslatedErrorBoundary><Instagram /></TranslatedErrorBoundary>
             <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Course /></TranslatedErrorBoundary></Suspense>
-            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Testimonials /></TranslatedErrorBoundary></Suspense>
             <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><FAQ /></TranslatedErrorBoundary></Suspense>
             <TranslatedErrorBoundary><Blog /></TranslatedErrorBoundary>
             <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Vacancies /></TranslatedErrorBoundary></Suspense>
