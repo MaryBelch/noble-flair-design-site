@@ -1,5 +1,24 @@
 [
   {
+    "id": "aura",
+    "category": "creatives",
+    "uk": {
+      "title": "Догляд за шкірою",
+      "brief": "Представити лінійку догляду.",
+      "solution": "Краплі води й піна передають текстуру засобів."
+    },
+    "ru": {
+      "title": "Уход за кожей",
+      "brief": "Представить линейку ухода.",
+      "solution": "Капли воды и пена передают текстуру средств."
+    },
+    "en": {
+      "title": "Skincare",
+      "brief": "Introduce a skincare range.",
+      "solution": "Water droplets and foam evoke product textures."
+    }
+  },
+  {
     "id": "forma",
     "category": "presentations",
     "uk": {
@@ -38,41 +57,193 @@
     }
   },
   {
-    "id": "zest",
-    "category": "banners",
+    "id": "moss",
+    "category": "websites",
     "uk": {
-      "title": "Рекламна серія для лимонаду",
-      "brief": "Допомогти покупцеві розрізнити смаки напою за один погляд.",
-      "solution": "Кожному смаку даємо власний колір і зріз цитруса. Діагональ банки та сплески газованої води поєднують три макети в серію."
+      "title": "Ландшафтна студія",
+      "brief": "Запросити на консультацію щодо саду.",
+      "solution": "Панорама саду створює настрій, коротке меню залишає простір для фото."
     },
     "ru": {
-      "title": "Рекламная серия для лимонада",
-      "brief": "Помочь покупателю различить вкусы напитка с первого взгляда.",
-      "solution": "Каждому вкусу даём свой цвет и срез цитруса. Диагональ банки и брызги газированной воды объединяют три макета в серию."
+      "title": "Ландшафтная студия",
+      "brief": "Пригласить на консультацию по проектированию сада.",
+      "solution": "Панорама сада создаёт настроение, короткое меню оставляет место для фото."
     },
     "en": {
-      "title": "Sparkling citrus campaign",
-      "brief": "Make each flavour easy to recognise at a glance.",
-      "solution": "Each poster pairs a distinct background colour with a slice of fruit. Tilted cans and sprays of sparkling water tie the three layouts together."
+      "title": "Landscape studio",
+      "brief": "Invite visitors to a garden consultation.",
+      "solution": "A panoramic garden view sets the mood and a compact menu leaves the scene in focus."
     }
   },
   {
-    "id": "luma",
-    "category": "printing",
+    "id": "lapka",
+    "category": "creatives",
     "uk": {
-      "title": "Візитки квіткової майстерні",
-      "brief": "Передати характер авторських букетів на маленькій картці, яку вкладають у паковання.",
-      "solution": "Тонкі лінії ірису повторюються на обох боках. На темно-зеленому тлі квітка нагадує золоте тиснення, на молочному стає легкою ілюстрацією."
+      "title": "Зоомагазин",
+      "brief": "Показати асортимент для котів і собак.",
+      "solution": "Кожна історія поєднує товар з моментом дня улюбленця."
     },
     "ru": {
-      "title": "Визитки цветочной мастерской",
-      "brief": "Передать характер авторских букетов на небольшой карточке, которую вкладывают в упаковку.",
-      "solution": "Тонкие линии ириса повторяются с обеих сторон. На тёмно-зелёном фоне цветок напоминает золотое тиснение, на молочном становится лёгкой иллюстрацией."
+      "title": "Зоомагазин",
+      "brief": "Показать ассортимент для кошек и собак.",
+      "solution": "Каждая история связывает товар с моментом дня питомца."
     },
     "en": {
-      "title": "Florist business cards",
-      "brief": "Capture the character of a bespoke bouquet on a small card tucked into the wrapping.",
-      "solution": "An iris connects the two sides. Its fine lines suggest gold foil on forest green and a delicate botanical sketch on ivory."
+      "title": "Pet shop",
+      "brief": "Show products for cats and dogs.",
+      "solution": "Each story pairs a product with a moment in a pet’s day."
+    }
+  },
+  {
+    "id": "peach",
+    "category": "printing",
+    "uk": {
+      "title": "Фігурні наліпки",
+      "brief": "Зробити паковання впізнаваним.",
+      "solution": "Персик став персонажем серії, а білий контур відділяє його від коробки."
+    },
+    "ru": {
+      "title": "Фигурные наклейки",
+      "brief": "Сделать упаковку узнаваемой.",
+      "solution": "Персик стал героем серии, а белый контур отделяет его от коробки."
+    },
+    "en": {
+      "title": "Die-cut stickers",
+      "brief": "Make packaging recognisable.",
+      "solution": "A peach mascot unites the set and a white border separates it from the box."
+    }
+  },
+  {
+    "id": "rove",
+    "category": "presentations",
+    "uk": {
+      "title": "Велоодяг",
+      "brief": "Представити гоночну колекцію.",
+      "solution": "Розмитий фон передає швидкість, а помаранчеві акценти виділяють форму."
+    },
+    "ru": {
+      "title": "Велоодежда",
+      "brief": "Представить гоночную коллекцию.",
+      "solution": "Размытый фон передаёт скорость, а оранжевые акценты выделяют форму."
+    },
+    "en": {
+      "title": "Cycling apparel",
+      "brief": "Introduce a racing collection.",
+      "solution": "Motion blur suggests speed while orange accents pick out the kit."
+    }
+  },
+  {
+    "id": "nova",
+    "category": "websites",
+    "uk": {
+      "title": "Студія пілатесу",
+      "brief": "Скоротити шлях до першого заняття.",
+      "solution": "Поряд із фото тренування розміщено перехід до запису."
+    },
+    "ru": {
+      "title": "Студия пилатеса",
+      "brief": "Сократить путь до первого занятия.",
+      "solution": "Рядом с фотографией тренировки размещён переход к записи."
+    },
+    "en": {
+      "title": "Pilates studio",
+      "brief": "Make booking a first class simple.",
+      "solution": "A booking link sits beside a photograph of the workout."
+    }
+  },
+  {
+    "id": "lexa",
+    "category": "creatives",
+    "uk": {
+      "title": "Юридичні послуги",
+      "brief": "Розділити запити приватних клієнтів і бізнесу.",
+      "solution": "Окремі заголовки й образи для договорів, спадщини та судових справ."
+    },
+    "ru": {
+      "title": "Юридические услуги",
+      "brief": "Разделить запросы частных клиентов и бизнеса.",
+      "solution": "Отдельные заголовки и образы для договоров, наследства и судебных дел."
+    },
+    "en": {
+      "title": "Legal services",
+      "brief": "Distinguish personal and business enquiries.",
+      "solution": "Distinct headlines and imagery separate contracts, inheritance and litigation."
+    }
+  },
+  {
+    "id": "linen",
+    "category": "printing",
+    "uk": {
+      "title": "Картки подяки",
+      "brief": "Додати особисте привітання до замовлення.",
+      "solution": "Синя рослинна графіка на фактурному папері доповнює натуральний льон."
+    },
+    "ru": {
+      "title": "Карточки благодарности",
+      "brief": "Добавить личное обращение к заказу.",
+      "solution": "Синяя ботаническая графика на фактурной бумаге дополняет натуральный лён."
+    },
+    "en": {
+      "title": "Thank-you cards",
+      "brief": "Add a personal touch to each order.",
+      "solution": "Blue botanical details on textured paper complement the natural linen."
+    }
+  },
+  {
+    "id": "grain",
+    "category": "presentations",
+    "uk": {
+      "title": "Концепція пекарні",
+      "brief": "Познайомити партнерів із пекарнею.",
+      "solution": "Фактура хліба й бордові заголовки нагадують сторінки кулінарної книги."
+    },
+    "ru": {
+      "title": "Концепция пекарни",
+      "brief": "Познакомить партнёров с пекарней.",
+      "solution": "Фактура хлеба и бордовые заголовки напоминают страницы кулинарной книги."
+    },
+    "en": {
+      "title": "Bakery concept",
+      "brief": "Introduce the bakery to partners.",
+      "solution": "Bread textures and burgundy headlines give the slides a cookbook feel."
+    }
+  },
+  {
+    "id": "arc",
+    "category": "websites",
+    "uk": {
+      "title": "Магазин меблів",
+      "brief": "Спростити вибір дизайнерського стільця.",
+      "solution": "На світлому тлі легко порівнювати силуети та матеріали."
+    },
+    "ru": {
+      "title": "Магазин мебели",
+      "brief": "Упростить выбор дизайнерского стула.",
+      "solution": "На светлом фоне легко сравнить силуэты и материалы."
+    },
+    "en": {
+      "title": "Furniture store",
+      "brief": "Help shoppers choose a designer chair.",
+      "solution": "A pale backdrop makes silhouettes and materials easy to compare."
+    }
+  },
+  {
+    "id": "brio",
+    "category": "creatives",
+    "uk": {
+      "title": "Кав’ярня",
+      "brief": "Показати меню від еспресо до сніданків.",
+      "solution": "Контрастний фон і великий план виділяють одну позицію в кожній історії."
+    },
+    "ru": {
+      "title": "Кофейня",
+      "brief": "Показать меню от эспрессо до завтраков.",
+      "solution": "Контрастный фон и крупный план выделяют одну позицию в каждой истории."
+    },
+    "en": {
+      "title": "Coffee shop",
+      "brief": "Show the menu from espresso to breakfast.",
+      "solution": "A close-up against a bold backdrop spotlights one menu item per story."
     }
   },
   {
@@ -92,6 +263,101 @@
       "title": "Café menu and loyalty card",
       "brief": "Connect the menu on the counter with the card a guest takes home.",
       "solution": "Concentric rings recall the mark a coffee cup leaves behind. They frame the name on the menu and form a signature pattern on the pocket-sized card."
+    }
+  },
+  {
+    "id": "tide",
+    "category": "presentations",
+    "uk": {
+      "title": "Острівний маршрут",
+      "brief": "Показати маршрут морської подорожі.",
+      "solution": "Карта допомагає зіставити краєвиди з точками маршруту."
+    },
+    "ru": {
+      "title": "Островной маршрут",
+      "brief": "Показать маршрут морского путешествия.",
+      "solution": "Карта помогает соотнести пейзажи с точками маршрута."
+    },
+    "en": {
+      "title": "Island itinerary",
+      "brief": "Show the route of an island tour.",
+      "solution": "A route map connects the coastal views to stops along the way."
+    }
+  },
+  {
+    "id": "orbit",
+    "category": "websites",
+    "uk": {
+      "title": "Фінансовий сервіс",
+      "brief": "Показати інтерфейс до реєстрації.",
+      "solution": "М’ятні графіки на темному тлі виділяють ключові показники."
+    },
+    "ru": {
+      "title": "Финансовый сервис",
+      "brief": "Показать интерфейс до регистрации.",
+      "solution": "Мятные графики на тёмном фоне выделяют ключевые показатели."
+    },
+    "en": {
+      "title": "Finance app",
+      "brief": "Preview the interface before sign-up.",
+      "solution": "Mint graphs on a dark background bring key figures forward."
+    }
+  },
+  {
+    "id": "sito",
+    "category": "creatives",
+    "uk": {
+      "title": "Офісні крісла",
+      "brief": "Показати крісла для дому та офісу.",
+      "solution": "Колір оббивки задає палітру кожного кадру."
+    },
+    "ru": {
+      "title": "Офисные кресла",
+      "brief": "Показать кресла для дома и офиса.",
+      "solution": "Цвет обивки задаёт палитру каждого кадра."
+    },
+    "en": {
+      "title": "Office chairs",
+      "brief": "Present chairs for home and office.",
+      "solution": "Upholstery colours set the palette for each ad."
+    }
+  },
+  {
+    "id": "pulse",
+    "category": "presentations",
+    "uk": {
+      "title": "Музичний фестиваль",
+      "brief": "Зацікавити партнерів фестивалю.",
+      "solution": "Фіолетове світло сцени об’єднує фотографії та розклад виступів."
+    },
+    "ru": {
+      "title": "Музыкальный фестиваль",
+      "brief": "Заинтересовать партнёров фестиваля.",
+      "solution": "Фиолетовый свет сцены объединяет фотографии и расписание выступлений."
+    },
+    "en": {
+      "title": "Music festival",
+      "brief": "Pitch the festival to partners.",
+      "solution": "Violet stage lighting connects the photography with the running order."
+    }
+  },
+  {
+    "id": "luma",
+    "category": "printing",
+    "uk": {
+      "title": "Візитки квіткової майстерні",
+      "brief": "Передати характер авторських букетів на маленькій картці, яку вкладають у паковання.",
+      "solution": "Тонкі лінії ірису повторюються на обох боках. На темно-зеленому тлі квітка нагадує золоте тиснення, на молочному стає легкою ілюстрацією."
+    },
+    "ru": {
+      "title": "Визитки цветочной мастерской",
+      "brief": "Передать характер авторских букетов на небольшой карточке, которую вкладывают в упаковку.",
+      "solution": "Тонкие линии ириса повторяются с обеих сторон. На тёмно-зелёном фоне цветок напоминает золотое тиснение, на молочном становится лёгкой иллюстрацией."
+    },
+    "en": {
+      "title": "Florist business cards",
+      "brief": "Capture the character of a bespoke bouquet on a small card tucked into the wrapping.",
+      "solution": "An iris connects the two sides. Its fine lines suggest gold foil on forest green and a delicate botanical sketch on ivory."
     }
   },
   {

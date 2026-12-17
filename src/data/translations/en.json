@@ -235,11 +235,11 @@
     "title": "Services",
     "subtitle": "What we offer",
     "design": "Design",
-    "design_desc": "Presentations, banners, branding, and visual content for business, social media, and marketing campaigns.",
+    "design_desc": "Presentations, social media ad creatives and brand identity.",
     "websites": "Web Development",
     "websites_desc": "Modern websites, landing pages, and corporate portals. Responsive design, optimization, and ongoing support.",
     "printing": "Design & Printing",
-    "printing_desc": "Business cards, flyers, brochures, invitations. Full cycle: design + printing + delivery across Ukraine.",
+    "printing_desc": "Business cards, thank-you cards, stickers, menus and photo books.",
     "cta": "Order Now",
     "brief_btn": "Fill brief"
   },
@@ -258,8 +258,8 @@
     "subtitle": "Our works",
     "all": "All",
     "presentations": "Presentations",
-    "banners": "Banners",
-    "printing": "Business Cards & Print",
+    "creatives": "Social media ad creatives",
+    "printing": "Print",
     "websites": "Websites",
     "empty": "No works in this category",
     "filter_aria": "Portfolio categories"
@@ -314,7 +314,7 @@
     "support_q": "Is there support during the course?",
     "support_a": "Yes! All students have access to a Telegram chat. The VIP plan includes priority support with personal mentorship.",
     "printing_q": "Do you handle printing?",
-    "printing_a": "Yes, we offer print design: business cards, flyers, brochures, banners, invitations, stickers. Timelines and costs depend on the design complexity and print quantity.",
+    "printing_a": "Yes, we offer print design: business cards, flyers, brochures, thank-you cards, invitations, stickers. Timelines and costs depend on the design complexity and print quantity.",
     "refund_q": "Can I get a refund?",
     "refund_a": "For design services: if work hasn't started yet — 100% refund. If the design has been approved — no refund is possible. For the course: if after the first three lessons it's not for you — full refund within 14 days."
   },

@@ -7,9 +7,9 @@
       "en": "Design"
     },
     "subtitle": {
-      "uk": "Презентації, банери, брендинг та візуальний контент",
-      "ru": "Презентации, баннеры, брендинг и визуальный контент",
-      "en": "Presentations, banners, branding, and visual content"
+      "uk": "Презентації, рекламні креативи для соцмереж і фірмовий стиль.",
+      "ru": "Презентации, рекламные креативы для соцсетей и фирменный стиль.",
+      "en": "Presentations, social media ad creatives and brand identity."
     },
     "description": [
       {
@@ -40,14 +40,14 @@
       {
         "icon": "🖼️",
         "title": {
-          "uk": "Банери та реклама",
-          "ru": "Баннеры и реклама",
-          "en": "Banners & Advertising"
+          "uk": "Рекламні креативи для соцмереж",
+          "ru": "Рекламные креативы для соцсетей",
+          "en": "Social media ad creatives"
         },
         "desc": {
-          "uk": "Привабливі банери для соцмереж, сайтів та друкованої реклами. Адаптація під усі формати та платформи.",
-          "ru": "Привлекательные баннеры для соцсетей, сайтов и печатной рекламы. Адаптация под все форматы и платформы.",
-          "en": "Eye-catching banners for social media, websites, and print ads. Adapted for all formats and platforms."
+          "uk": "Серії оголошень для Stories та стрічки Instagram і Facebook. Тестуємо різні заголовки, композиції й заклики до дії в макетах.",
+          "ru": "Серии объявлений для Stories и ленты Instagram и Facebook. Предлагаем разные заголовки, композиции и призывы к действию.",
+          "en": "Ad sets for Instagram and Facebook feeds and Stories with different headlines, layouts and calls to action."
         }
       },
       {
@@ -78,10 +78,38 @@
       }
     ],
     "gallery": [
-      { "icon": "📊", "label": { "uk": "Презентації", "ru": "Презентации", "en": "Presentations" } },
-      { "icon": "🖼️", "label": { "uk": "Банери", "ru": "Баннеры", "en": "Banners" } },
-      { "icon": "✨", "label": { "uk": "Брендинг", "ru": "Брендинг", "en": "Branding" } },
-      { "icon": "📱", "label": { "uk": "Соцмережі", "ru": "Соцсети", "en": "Social Media" } }
+      {
+        "icon": "📊",
+        "label": {
+          "uk": "Презентації",
+          "ru": "Презентации",
+          "en": "Presentations"
+        }
+      },
+      {
+        "icon": "🖼️",
+        "label": {
+          "uk": "Рекламні креативи для соцмереж",
+          "ru": "Рекламные креативы для соцсетей",
+          "en": "Social media ad creatives"
+        }
+      },
+      {
+        "icon": "✨",
+        "label": {
+          "uk": "Брендинг",
+          "ru": "Брендинг",
+          "en": "Branding"
+        }
+      },
+      {
+        "icon": "📱",
+        "label": {
+          "uk": "Соцмережі",
+          "ru": "Соцсети",
+          "en": "Social Media"
+        }
+      }
     ]
   },
   "websites": {
@@ -163,10 +191,38 @@
       }
     ],
     "gallery": [
-      { "icon": "🏗️", "label": { "uk": "Лендінги", "ru": "Лендинги", "en": "Landing Pages" } },
-      { "icon": "🖥️", "label": { "uk": "Корпоративні сайти", "ru": "Корпоративные сайты", "en": "Corporate Sites" } },
-      { "icon": "📱", "label": { "uk": "Адаптація", "ru": "Адаптация", "en": "Responsive" } },
-      { "icon": "🚀", "label": { "uk": "Оптимізація", "ru": "Оптимизация", "en": "Optimization" } }
+      {
+        "icon": "🏗️",
+        "label": {
+          "uk": "Лендінги",
+          "ru": "Лендинги",
+          "en": "Landing Pages"
+        }
+      },
+      {
+        "icon": "🖥️",
+        "label": {
+          "uk": "Корпоративні сайти",
+          "ru": "Корпоративные сайты",
+          "en": "Corporate Sites"
+        }
+      },
+      {
+        "icon": "📱",
+        "label": {
+          "uk": "Адаптація",
+          "ru": "Адаптация",
+          "en": "Responsive"
+        }
+      },
+      {
+        "icon": "🚀",
+        "label": {
+          "uk": "Оптимізація",
+          "ru": "Оптимизация",
+          "en": "Optimization"
+        }
+      }
     ]
   },
   "printing": {
@@ -177,9 +233,9 @@
       "en": "Design & Printing"
     },
     "subtitle": {
-      "uk": "Повний цикл: дизайн + друк + доставка по всій Україні",
-      "ru": "Полный цикл: дизайн + печать + доставка по всей Украине",
-      "en": "Full cycle: design + printing + delivery across Ukraine"
+      "uk": "Візитки, картки подяки, наліпки, меню та фотокниги.",
+      "ru": "Визитки, карточки благодарности, наклейки, меню и фотокниги.",
+      "en": "Business cards, thank-you cards, stickers, menus and photo books."
     },
     "description": [
       {
@@ -254,14 +310,14 @@
         "id": "posters",
         "icon": "🖼️",
         "title": {
-          "uk": "Плакати та банери",
-          "ru": "Плакаты и банеры",
-          "en": "Posters & Banners"
+          "uk": "Картки для брендів",
+          "ru": "Карточки для брендов",
+          "en": "Brand cards"
         },
         "desc": {
-          "uk": "Великоформатний друк: плакати, постери, банери для приміщень та зовнішньої реклами.",
-          "ru": "Широкоформатная печать: плакаты, постеры, банеры для помещений и наружной рекламы.",
-          "en": "Large format printing: posters, placards, banners for indoor and outdoor use."
+          "uk": "Картки подяки, інструкції з догляду й картки лояльності.",
+          "ru": "Карточки благодарности, инструкции по уходу и карты лояльности.",
+          "en": "Thank-you inserts, care instructions and loyalty cards."
         }
       },
       {
@@ -364,14 +420,70 @@
       }
     ],
     "gallery": [
-      { "icon": "🪪", "label": { "uk": "Візитки", "ru": "Визитки", "en": "Business Cards" } },
-      { "icon": "📄", "label": { "uk": "Флаєри", "ru": "Флаеры", "en": "Flyers" } },
-      { "icon": "📘", "label": { "uk": "Брошури", "ru": "Брошюры", "en": "Brochures" } },
-      { "icon": "💌", "label": { "uk": "Запрошення", "ru": "Приглашения", "en": "Invitations" } },
-      { "icon": "🖼️", "label": { "uk": "Фото", "ru": "Фото", "en": "Photos" } },
-      { "icon": "📜", "label": { "uk": "Сертифікати", "ru": "Сертификаты", "en": "Certificates" } },
-      { "icon": "🖍️", "label": { "uk": "Розмальовки", "ru": "Раскраски", "en": "Coloring Pages" } },
-      { "icon": "🃏", "label": { "uk": "Карти", "ru": "Карты", "en": "Photo Cards" } }
+      {
+        "icon": "🪪",
+        "label": {
+          "uk": "Візитки",
+          "ru": "Визитки",
+          "en": "Business Cards"
+        }
+      },
+      {
+        "icon": "📄",
+        "label": {
+          "uk": "Флаєри",
+          "ru": "Флаеры",
+          "en": "Flyers"
+        }
+      },
+      {
+        "icon": "📘",
+        "label": {
+          "uk": "Брошури",
+          "ru": "Брошюры",
+          "en": "Brochures"
+        }
+      },
+      {
+        "icon": "💌",
+        "label": {
+          "uk": "Запрошення",
+          "ru": "Приглашения",
+          "en": "Invitations"
+        }
+      },
+      {
+        "icon": "🖼️",
+        "label": {
+          "uk": "Фото",
+          "ru": "Фото",
+          "en": "Photos"
+        }
+      },
+      {
+        "icon": "📜",
+        "label": {
+          "uk": "Сертифікати",
+          "ru": "Сертификаты",
+          "en": "Certificates"
+        }
+      },
+      {
+        "icon": "🖍️",
+        "label": {
+          "uk": "Розмальовки",
+          "ru": "Раскраски",
+          "en": "Coloring Pages"
+        }
+      },
+      {
+        "icon": "🃏",
+        "label": {
+          "uk": "Карти",
+          "ru": "Карты",
+          "en": "Photo Cards"
+        }
+      }
     ]
   }
 }

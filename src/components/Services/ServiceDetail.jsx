@@ -86,7 +86,7 @@ export default function ServiceDetail({ serviceId, onBack }) {
           <div className="service-detail__section">
             <h3 className="service-detail__section-title">{t('services-detail.gallery')}</h3>
             <ProjectGrid items={projects.filter(p => serviceId === 'design'
-              ? ['presentations','banners'].includes(p.category)
+              ? ['presentations','creatives'].includes(p.category)
               : p.category === serviceId)} />
           </div>
         )}
