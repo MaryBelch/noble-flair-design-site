@@ -1,3 +1,4 @@
+import { showFullCourse } from '../../courseVisibility';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from '../../context/I18nContext';
 import { useAuth } from '../../context/AuthContext';
@@ -30,7 +31,7 @@ export default function Header() {
     { key: 'about', href: '#about' },
     { key: 'services', href: '#services' },
     { key: 'portfolio', href: '#portfolio' },
-    { key: 'course', href: '#course' },
+    ...(showFullCourse ? [{ key: 'course', href: '#course' }] : []),
     { key: 'faq', href: '#faq' },
     { key: 'vacancies', href: '#vacancies' },
     { key: 'contact', href: '#contact' },

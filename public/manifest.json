@@ -1,7 +1,7 @@
 {
   "name": "Noble Flair Design — Дизайн-студія преміального рівня",
   "short_name": "NFD",
-  "description": "Дизайн презентацій, розробка сайтів, поліграфія та навчання.",
+  "description": "Дизайн презентацій, розробка сайтів, дизайн поліграфії.",
   "start_url": "/noble-flair-design-site/",
   "display": "standalone",
   "background_color": "#0a0a0a",
@@ -15,6 +15,6 @@
     }
   ],
   "lang": "uk",
-  "categories": ["design", "education", "business"],
+  "categories": ["design", "business"],
   "orientation": "portrait-primary"
 }

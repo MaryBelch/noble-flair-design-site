@@ -1,3 +1,4 @@
+import { showFullCourse } from '../../courseVisibility';
 import { useState } from 'react';
 import { useTranslation } from '../../context/I18nContext';
 import useScrollReveal from '../../hooks/useScrollReveal';
@@ -9,10 +10,12 @@ const FAQ_DATA = [
   { key: 'payment' },
   { key: 'timing' },
   { key: 'revisions' },
+  ...(showFullCourse ? [
   { key: 'course_format' },
   { key: 'duration' },
   { key: 'support' },
   { key: 'tools' },
+  ] : []),
   { key: 'printing' },
   { key: 'refund' },
 ];
@@ -31,7 +34,7 @@ export default function FAQ() {
       <div className="container">
         <SectionTitle
           titleKey="faq.title"
-          subtitleKey="faq.subtitle"
+          subtitleKey={showFullCourse ? 'faq.subtitle' : 'faq.design_subtitle'}
         />
         <div className="faq__list fade-in">
           {FAQ_DATA.map((item, i) => (
@@ -60,7 +63,7 @@ export default function FAQ() {
                 </svg>
               </button>
               <div className="faq__answer">
-                <p>{t(`faq.${item.key}_a`)}</p>
+                <p>{t(!showFullCourse && item.key === 'refund' ? 'faq.design_refund' : `faq.${item.key}_a`)}</p>
               </div>
             </div>
           ))}

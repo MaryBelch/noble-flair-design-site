@@ -1,3 +1,4 @@
+import { showFullCourse } from './courseVisibility';
 import { lazy, Suspense, useState, useEffect } from 'react';
 import { I18nProvider, useTranslation } from './context/I18nContext';
 import { AuthProvider } from './context/AuthContext';
@@ -37,7 +38,7 @@ const structuredData = [
     '@type': 'Organization',
     name: 'Noble Flair Design',
     url: 'https://marybelch.github.io/noble-flair-design-site/',
-    description: 'Преміальна дизайн-студія. Розробка презентацій, сайтів, поліграфія та навчання.',
+    description: 'Преміальна дизайн-студія. Розробка презентацій, сайтів, дизайн поліграфії.',
     foundingDate: '2023',
     contactPoint: {
       '@type': 'ContactPoint',
@@ -158,7 +159,7 @@ function AppContent() {
             <About />
             <TranslatedErrorBoundary><Services /></TranslatedErrorBoundary>
             <TranslatedErrorBoundary><Instagram /></TranslatedErrorBoundary>
-            <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Course /></TranslatedErrorBoundary></Suspense>
+            {showFullCourse && <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Course /></TranslatedErrorBoundary></Suspense>}
             <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><FAQ /></TranslatedErrorBoundary></Suspense>
             <TranslatedErrorBoundary><Blog /></TranslatedErrorBoundary>
             <Suspense fallback={<div className="section"><div className="container" style={{ minHeight: 200 }} /></div>}><TranslatedErrorBoundary><Vacancies /></TranslatedErrorBoundary></Suspense>
@@ -175,7 +176,7 @@ function AppContent() {
       </div>
 
       {/* JSON-LD structured data */}
-      {[...structuredData, faqStructuredData].map((data, i) => (
+      {[...structuredData.filter(item => showFullCourse || item['@type'] !== 'Course'), faqStructuredData].map((data, i) => (
         <script
           key={i}
           type="application/ld+json"

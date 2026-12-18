@@ -60,6 +60,7 @@
     "title": "About Us",
     "subtitle": "We create design with soul",
     "text1": "Noble Flair Design is a space where elegance and individuality are born. We specialize in presentation design, advertising materials, and printing.",
+    "design_text": "From business cards to websites, we give your brand a consistent look across print and digital channels.",
     "text2": "We help you tell your story through design and teach you how to create your own presentations.",
     "feature1_title": "Individual Approach",
     "feature1_desc": "Every project is unique, just like our approach to it",
@@ -316,6 +317,8 @@
     "printing_q": "Do you handle printing?",
     "printing_a": "Yes, we offer print design: business cards, flyers, brochures, thank-you cards, invitations, stickers. Timelines and costs depend on the design complexity and print quantity.",
     "refund_q": "Can I get a refund?",
+    "design_subtitle": "Orders, timelines and payment",
+    "design_refund": "For design services: if work hasn't started yet — 100% refund. If the design has been approved — no refund is possible.",
     "refund_a": "For design services: if work hasn't started yet — 100% refund. If the design has been approved — no refund is possible. For the course: if after the first three lessons it's not for you — full refund within 14 days."
   },
   "contact": {

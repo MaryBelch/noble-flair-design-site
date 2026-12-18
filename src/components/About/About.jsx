@@ -1,3 +1,4 @@
+import { showFullCourse } from '../../courseVisibility';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../../context/I18nContext';
 import useScrollReveal from '../../hooks/useScrollReveal';
@@ -24,7 +25,7 @@ export default function About() {
         <div className="about__content">
           <div className="about__text fade-in">
             <p>{t('about.text1')}</p>
-            <p>{t('about.text2')}</p>
+            <p>{t(showFullCourse ? 'about.text2' : 'about.design_text')}</p>
           </div>
 
           <div className="about__features">
