@@ -34,6 +34,13 @@ function RegularGrid({items,featured, inserts = []}) {
     dialog.current.scrollTop = 0;
     trackEvent('interaction', 'project_view', items[i].id);
   }
+  const pageSize = 4;
+  const [limit, setLimit] = useState(pageSize);
+  const [more, less] = {
+    uk: ['Показати ще', 'Згорнути'],
+    ru: ['Показать ещё', 'Свернуть'],
+    en: ['Show more', 'Show less']
+  }[locale];
   const cards = items.map((p,i) => (
         <button className="portfolio__item" key={p.id} onClick={() => open(i)} aria-haspopup="dialog">
           <span className="nfd-image">
@@ -50,11 +57,26 @@ function RegularGrid({items,featured, inserts = []}) {
   ));
   // Space the Story sets evenly while keeping a stable reading and tab order.
   inserts.forEach((tile,i) => {
-    const slot = Math.round((i + 0.5) * items.length / inserts.length);
+    const slot = Math.ceil((i + 0.5) * items.length / inserts.length);
     cards.splice(slot + i, 0, tile);
   });
+  const paged = inserts.length > 0 && cards.length > pageSize;
+  const hasMore = limit < cards.length;
+  function collapse() {
+    setLimit(pageSize);
+    document.getElementById('portfolio-tab-all')?.focus({preventScroll:true});
+    document.getElementById('portfolio')?.scrollIntoView({block:'start'});
+  }
   return <>
-    <div className={featured ? 'nfd-feature' : 'nfd-grid'}>{cards}</div>
+    <div className={featured ? 'nfd-feature' : 'nfd-grid'}>
+      {paged ? cards.slice(0,limit) : cards}
+    </div>
+    {paged && <div className="portfolio-paging">
+      {hasMore && <Button variant="outline" onClick={() =>
+        setLimit(cards.length - limit <= pageSize + 1 ? cards.length : limit + pageSize)
+      }>{more} ↓</Button>}
+      {limit > pageSize && <Button variant="outline" onClick={collapse}>{less} ↑</Button>}
+    </div>}
     <dialog ref={dialog} className="nfd-case" aria-label={project[locale].title}
       onClick={e => {if (e.target === dialog.current) dialog.current.close()}}>
       <article>

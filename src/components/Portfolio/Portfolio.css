@@ -45,3 +45,4 @@ html:has(.story-view[open]){overflow:hidden}
 .story-trio button{padding:0;border:0;background:none;cursor:pointer}
 .story-trio .story-grid img{aspect-ratio:auto;max-height:100%;width:100%}
 .nfd-grid:has(.story-trio){align-items:start}
+.portfolio-paging{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:36px}
